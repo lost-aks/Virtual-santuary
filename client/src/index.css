@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Custom wellness colors */
+  --teal-50: hsl(166, 76%, 97%);
+  --teal-100: hsl(167, 85%, 89%);
+  --teal-500: hsl(173, 80%, 40%);
+  --teal-600: hsl(175, 84%, 32%);
+  --sage-50: hsl(138, 76%, 97%);
+  --sage-100: hsl(141, 84%, 93%);
+  --sage-500: hsl(160, 84%, 39%);
+  --sage-600: hsl(158, 64%, 52%);
+  --lavender-50: hsl(270, 100%, 98%);
+  --lavender-100: hsl(269, 100%, 95%);
+  --lavender-500: hsl(258, 90%, 66%);
+  --lavender-600: hsl(262, 83%, 58%);
+  --coral-50: hsl(33, 100%, 97%);
+  --coral-100: hsl(34, 100%, 92%);
+  --coral-500: hsl(20, 91%, 48%);
+  --coral-600: hsl(20, 90%, 48%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.05); 
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-10px); 
+  }
+}
+
+/* Three.js canvas styling */
+.three-canvas {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Custom scrollbar for community chat */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: hsl(60, 4.8%, 95.9%);
+  border-radius: 2px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(173, 80%, 40%);
+  border-radius: 2px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(175, 84%, 32%);
+}
+
+/* Mood tracker chart animations */
+.mood-bar {
+  transition: height 0.5s ease-in-out;
+}
+
+.mood-bar:hover {
+  opacity: 0.8;
+}
+
+/* Breathing exercise circle */
+.breathing-circle {
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.3);
+}
+
+.breathing-circle.inhaling {
+  transform: scale(1.2);
+  box-shadow: 0 0 50px rgba(20, 184, 166, 0.5);
+}
+
+.breathing-circle.exhaling {
+  transform: scale(0.8);
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.2);
+}
+
+/* Mobile navigation active state */
+.mobile-nav-active {
+  color: hsl(173, 80%, 40%);
+}
+
+/* Environment scene transitions */
+.scene-transition {
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Progress indicators */
+.progress-ring {
+  transition: stroke-dasharray 0.5s ease-in-out;
+}
+
+/* Crisis resource emergency styling */
+.emergency-gradient {
+  background: linear-gradient(135deg, hsl(0, 84.2%, 60.2%) 0%, hsl(0, 90%, 48%) 100%);
+}
+
+/* Achievement badges */
+.achievement-badge {
+  background: linear-gradient(135deg, hsl(45, 100%, 70%) 0%, hsl(35, 100%, 60%) 100%);
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+}
+
+/* Community message bubbles */
+.message-bubble {
+  background: linear-gradient(135deg, hsl(60, 4.8%, 95.9%) 0%, hsl(166, 76%, 97%) 100%);
+  border: 1px solid hsl(173, 80%, 40%, 0.1);
+}
+
+.message-bubble.own {
+  background: linear-gradient(135deg, hsl(173, 80%, 40%, 0.1) 0%, hsl(160, 84%, 39%, 0.1) 100%);
+}
+
+/* Loading states */
+.loading-shimmer {
+  background: linear-gradient(90deg, hsl(60, 4.8%, 95.9%) 25%, hsl(166, 76%, 97%) 50%, hsl(60, 4.8%, 95.9%) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Focus styles for accessibility */
+.focus-ring:focus {
+  outline: 2px solid hsl(173, 80%, 40%);
+  outline-offset: 2px;
+}
+
+/* Meditation session timer */
+.timer-display {
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Environment gradient overlays */
+.forest-gradient {
+  background: linear-gradient(135deg, hsl(160, 84%, 39%, 0.8) 0%, hsl(158, 64%, 52%, 0.6) 100%);
+}
+
+.beach-gradient {
+  background: linear-gradient(135deg, hsl(173, 80%, 40%, 0.8) 0%, hsl(175, 84%, 32%, 0.6) 100%);
+}
+
+.mountain-gradient {
+  background: linear-gradient(135deg, hsl(258, 90%, 66%, 0.8) 0%, hsl(262, 83%, 58%, 0.6) 100%);
+}
